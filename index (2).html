@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mallika Soeboko — Tech &amp; Digital Talent Acquisition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f4fd;
+    --panel:#ffffff;
+    --ink:#14121f;
+    --dim:#63607a;
+    --line:#e3ddf5;
+    --violet:#6c4cf0;
+    --mint:#00c2a8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;}
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:var(--violet);}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  header{padding:70px 0 0;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono';font-size:12px;color:var(--mint);background:rgba(0,194,168,.08);border:1px solid rgba(0,194,168,.35);padding:5px 12px;border-radius:20px;margin-bottom:22px;}
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 3px rgba(0,194,168,.2);}
+  h1{font-size:clamp(36px,6.5vw,60px);margin:0 0 10px;font-weight:700;letter-spacing:-.01em;}
+  .role{color:var(--dim);font-size:18px;max-width:560px;margin:0 0 28px;}
+  .contact-row{display:flex;flex-wrap:wrap;gap:16px 22px;font-size:13px;color:var(--dim);font-family:'JetBrains Mono';margin-bottom:44px;}
+  .contact-row a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);}
+  .contact-row a:hover{color:var(--violet);border-color:var(--violet);}
+
+  /* ticker */
+  .ticker-outer{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--ink);overflow:hidden;position:relative;}
+  .ticker{display:flex;gap:0;white-space:nowrap;animation:scroll 26s linear infinite;width:max-content;}
+  .ticker span{font-family:'JetBrains Mono';font-size:13.5px;color:#e9e6fb;padding:16px 30px;border-right:1px solid #2c2840;}
+  .ticker span b{color:var(--mint);}
+  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  @media (prefers-reduced-motion: reduce){.ticker{animation:none;}}
+
+  section{padding:60px 0;}
+  .section-head{margin-bottom:28px;}
+  .section-head .kicker{font-family:'JetBrains Mono';font-size:12px;color:var(--violet);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;}
+  .section-head h2{font-size:25px;margin:0;}
+
+  /* recruitment funnel — signature element */
+  .funnel{display:flex;gap:0;overflow-x:auto;padding-bottom:6px;}
+  .funnel-step{flex:1;min-width:140px;background:var(--panel);border:1px solid var(--line);padding:20px 18px;position:relative;}
+  .funnel-step + .funnel-step{border-left:none;}
+  .funnel-step:first-child{border-radius:12px 0 0 12px;}
+  .funnel-step:last-child{border-radius:0 12px 12px 0;}
+  .funnel-step .n{font-family:'JetBrains Mono';font-size:11px;color:var(--mint);margin-bottom:8px;}
+  .funnel-step .t{font-weight:600;font-size:14.5px;margin-bottom:6px;}
+  .funnel-step .d{font-size:12.5px;color:var(--dim);}
+  .funnel-step::after{content:'→';position:absolute;right:-11px;top:50%;transform:translateY(-50%);color:var(--dim);z-index:2;font-size:14px;}
+  .funnel-step:last-child::after{content:none;}
+  @media (max-width:700px){.funnel{flex-direction:column;} .funnel-step{border-radius:0 !important;} .funnel-step + .funnel-step{border-left:1px solid var(--line);border-top:none;} .funnel-step::after{content:'↓';right:auto;left:50%;top:auto;bottom:-11px;transform:translateX(-50%);}}
+
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:20px;box-shadow:0 2px 14px rgba(20,18,31,.03);}
+  .card-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+  .card-head .co{font-size:18px;font-weight:600;}
+  .card-head .dt{font-family:'JetBrains Mono';font-size:12px;color:var(--dim);}
+  .card-role{color:var(--violet);font-size:13.5px;margin-bottom:16px;font-weight:500;}
+  .card ul{margin:0;padding-left:18px;color:var(--dim);font-size:14.5px;}
+  .card li{margin-bottom:8px;}
+  .card li::marker{color:var(--mint);}
+
+  .grid-2{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;}
+  @media (max-width:760px){.grid-2{grid-template-columns:1fr;}}
+
+  .chip-row{display:flex;flex-wrap:wrap;gap:9px;}
+  .chip-row span{font-family:'JetBrains Mono';font-size:12px;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);}
+  .chip-row.stack span{background:rgba(108,76,240,.06);border-color:rgba(108,76,240,.25);color:var(--violet);}
+
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;font-size:12.5px;color:var(--dim);font-family:'JetBrains Mono';}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">OPEN TO TECH &amp; DIGITAL TALENT ACQUISITION ROLES</div>
+    <h1>Mallika Soeboko</h1>
+    <p class="role">People Experience Specialist — full-cycle Talent Acquisition across APAC tech, product, and fintech teams.</p>
+    <div class="contact-row">
+      <a href="mailto:mallikasoeboko@gmail.com">mallikasoeboko@gmail.com</a>
+      <span>WhatsApp 081278410349</span>
+      <a href="https://linkedin.com/in/mallikasoeboko" target="_blank">linkedin.com/in/mallikasoeboko</a>
+      <span>Jakarta, Indonesia</span>
+    </div>
+  </div>
+</header>
+
+<div class="ticker-outer">
+  <div class="ticker">
+    <span><b>+30%</b> new-hire engagement</span>
+    <span><b>+60%</b> talent engagement via employer branding</span>
+    <span><b>200+</b> expert pipeline built</span>
+    <span><b>&gt;85%</b> client fulfillment rate</span>
+    <span><b>3+ yrs</b> APAC recruitment</span>
+    <span><b>+30%</b> new-hire engagement</span>
+    <span><b>+60%</b> talent engagement via employer branding</span>
+    <span><b>200+</b> expert pipeline built</span>
+    <span><b>&gt;85%</b> client fulfillment rate</span>
+    <span><b>3+ yrs</b> APAC recruitment</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="section-head"><div class="kicker">Profile</div><h2>Built for full-cycle hiring, not just sourcing</h2></div>
+    <p style="color:var(--dim);font-size:15.5px;max-width:680px;">3+ years delivering full-cycle recruitment across APAC — direct sourcing, outbound outreach, interviewing, offer negotiation, and close — for financial services and technology roles. Trusted talent partner to stakeholders: consultative hiring advice, workforce planning, and delivery against headcount plans, with an outstanding candidate experience from first touch through onboarding.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="kicker">How a role moves</div><h2>Recruitment pipeline</h2></div>
+    <div class="funnel">
+      <div class="funnel-step"><div class="n">01</div><div class="t">Sourced</div><div class="d">Boolean, LinkedIn Recruiter, niche talent platforms</div></div>
+      <div class="funnel-step"><div class="n">02</div><div class="t">Screened</div><div class="d">Behavioral interviewing, candidate value assessment</div></div>
+      <div class="funnel-step"><div class="n">03</div><div class="t">Interviewed</div><div class="d">Stakeholder alignment, panel coordination</div></div>
+      <div class="funnel-step"><div class="n">04</div><div class="t">Offered</div><div class="d">Negotiation, offer management</div></div>
+      <div class="funnel-step"><div class="n">05</div><div class="t">Hired</div><div class="d">Standardized onboarding, engagement tracking</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-head"><div class="kicker">Track record</div><h2>Experience</h2></div>
+
+    <div class="card">
+      <div class="card-head"><span class="co">Reku — Indonesia's Leading Cryptocurrency Platform</span><span class="dt">JAN 2025 — PRESENT</span></div>
+      <div class="card-role">People Experience · South Jakarta</div>
+      <ul>
+        <li>Full-cycle recruitment across Product, Tech, and Business — Data Engineers, Product Managers, UI/UX Designers, Software Engineers, AML, Investment Analysts.</li>
+        <li>Boosted new-hire engagement scores by 30% by standardizing onboarding/off-boarding.</li>
+        <li>Increased pipeline depth using modern sourcing techniques (Boolean, LinkedIn Recruiter, niche platforms).</li>
+        <li>Drove a 60% increase in talent engagement through employer branding, securing top hires.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="co">Arches Japan Corporation</span><span class="dt">JAN 2024 — DEC 2025</span></div>
+      <div class="card-role">Client Services · Ho Chi Minh City</div>
+      <ul>
+        <li>Delivered expert insights to clients across Private Equity, Management Consulting, Technology, Consumer, and Healthcare.</li>
+        <li>Built and managed a pipeline of 200+ industry experts, achieving &gt;85% fulfillment rate through targeted outreach.</li>
+        <li>Reduced time-to-identify experts across multiple verticals through market mapping.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="co">ASC — Alpha Search Consultants</span><span class="dt">MAY 2023 — JAN 2024</span></div>
+      <div class="card-role">Recruitment Consultant · South Jakarta</div>
+      <ul>
+        <li>Executed sourcing strategies for specialized roles, securing placements worth IDR 300 million.</li>
+        <li>Sourced key talent for an APAC client, demonstrating strong client management.</li>
+        <li>Matched top-tier C-level and managerial talent via LinkedIn and job portals.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><span class="co">BTI Executive Search — A PERSOLKELLY Company</span><span class="dt">AUG 2021 — MAY 2023</span></div>
+      <div class="card-role">Researcher Consultant · Singapore</div>
+      <ul>
+        <li>Supported fintech and industrial hiring through research, candidate screening, and white-collar placement coordination.</li>
+        <li>Managed data quality and candidate reporting across ATS and Excel dashboards.</li>
+        <li>Used Boolean search and ATS platforms (Bullhorn, Workday, Greenhouse, Lever) for sourcing and tracking.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div>
+      <div class="section-head"><div class="kicker">Stack</div><h2>Core Skills</h2></div>
+      <div class="chip-row stack">
+        <span>Talent Acquisition</span><span>Full-Cycle Recruitment</span><span>Stakeholder Mgmt</span>
+        <span>Employer Branding</span><span>Candidate Engagement</span><span>Workforce Planning</span>
+        <span>Behavioral Interviewing</span><span>D&amp;I</span><span>Employee Engagement</span>
+      </div>
+    </div>
+    <div>
+      <div class="section-head"><div class="kicker">Education</div><h2>Background</h2></div>
+      <p style="font-size:14.5px;margin:0 0 4px;"><strong>Zhejiang University of Technology</strong><br>Hangzhou, China · Sep 2017 – Jul 2021</p>
+      <p style="font-size:14px;color:var(--dim);">Bachelor's Degree, International Economic Trade Management</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  MALLIKA SOEBOKO — TECH &amp; DIGITAL TALENT ACQUISITION — JAKARTA, INDONESIA
+</footer>
+
+</body>
+</html>
